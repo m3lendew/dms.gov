@@ -1,0 +1,6 @@
+{
+  "name": "U.S. Department of Metaphysical Sciences — ArchIve",
+  "description": "A work of fiction. The reading room of an invented government department, and the records it was ordered to release.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

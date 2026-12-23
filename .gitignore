@@ -1,0 +1,28 @@
+node_modules/
+build/
+dist/
+coverage/
+.DS_Store
+*.log
+.env*
+!.env.example
+
+# Not for the public repository
+HANDOVER.md
+public/assets/aistudio/Paste_*
+tools/darkroom/people.blend
+tools/darkroom/scanned/
+tools/darkroom/previews/
+tools/darkroom/finished.json
+__pycache__/
+.aistudio/
+tools/measure.json
+
+# Kept on the PC, not used by the site
+public/assets/aistudio/1_a72dee0f.webp
+public/assets/aistudio/Database_Classification_Banner_16bb0289.webp
+public/assets/aistudio/image_09c45502.png
+public/assets/aistudio/image_2af13e2b.png
+public/assets/aistudio/image_4d8c5f04.png
+public/assets/aistudio/image_9c5f0b00.png
+public/assets/aistudio/images_3834e379.jpg
