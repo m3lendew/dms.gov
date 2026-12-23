@@ -270,7 +270,7 @@ def grain():
     ribbon = smooth(-2.7, 0.5, noise(h, w, 3.0, rng, 2, 0.8) + 0.55 * noise(h, w, 46, rng, 2) + 0.9)
     a = np.zeros((h, w, 4), np.uint8)
     a[..., 3] = (255 * np.clip(0.40 + 0.60 * ribbon, 0, 1)).astype(np.uint8)
-    Image.fromarray(a, 'RGBA').save(os.path.join(DIR, 'ribbon.webp'), 'WEBP', quality=60, method=6)
+    Image.fromarray(a, 'RGBA').save(os.path.join(DIR, 'ribbon.webp'), 'WEBP', quality=5, alpha_quality=5, method=6)
 
     def tile(h, cell, octaves, fall):
         """Noise that repeats without a seam."""
@@ -279,17 +279,17 @@ def grain():
         x = n[:, :h] * np.sqrt(r) + n[:, h:] * np.sqrt(1 - r)
         return x[:h] * np.sqrt(r)[:, None] + x[h:] * np.sqrt(1 - r)[:, None]
 
-    def keep(alpha, name, q):
+    def keep(alpha, name, q=5):  # nothing prints until these arrive, so they are kept small; noise does not show the loss
         a = np.zeros((*alpha.shape, 4), np.uint8)
         a[..., 3] = (255 * np.clip(alpha, 0, 1)).astype(np.uint8)
         Image.fromarray(a, 'RGBA').save(os.path.join(DIR, name + '.webp'), 'WEBP', quality=q, alpha_quality=q, method=6)
     n = 900  # shown at 600
     # Rubber: starved patches, the weave of the pad, and pinholes
     patch, weave, pin = tile(n, 150, 3, 0.55), tile(n, 5.5, 2, 0.7), tile(n, 2.4, 1, 0.5)
-    keep((0.50 + 0.50 * smooth(-1.6, 0.4, patch)) * (0.20 + 0.80 * smooth(-1.95, -0.65, weave + 0.55 * patch)) * smooth(-2.5, -1.5, pin + 0.3 * patch), 'rubber', 55)
+    keep((0.50 + 0.50 * smooth(-1.6, 0.4, patch)) * (0.20 + 0.80 * smooth(-1.95, -0.65, weave + 0.55 * patch)) * smooth(-2.5, -1.5, pin + 0.3 * patch), 'rubber', 12)
     # Toner: letters keep their weight but lose crumbs from the edges, and a whole line may run a little light
-    keep((0.74 + 0.26 * smooth(-1.7, 0.2, tile(n, 95, 2, 0.6))) * (0.58 + 0.42 * smooth(-2.2, -0.9, tile(n, 2.5, 2, 0.7))), 'toner', 50)
-    keep((0.88 + 0.12 * smooth(-1.6, 0.2, tile(n, 120, 2, 0.6))) * (0.80 + 0.20 * smooth(-2.0, -0.6, tile(n, 2.3, 1, 0.7))), 'print', 45)
+    keep((0.74 + 0.26 * smooth(-1.7, 0.2, tile(n, 95, 2, 0.6))) * (0.58 + 0.42 * smooth(-2.2, -0.9, tile(n, 2.5, 2, 0.7))), 'toner')
+    keep((0.88 + 0.12 * smooth(-1.6, 0.2, tile(n, 120, 2, 0.6))) * (0.80 + 0.20 * smooth(-2.0, -0.6, tile(n, 2.3, 1, 0.7))), 'print')
 
 
 def part(job):

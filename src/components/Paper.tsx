@@ -1,4 +1,4 @@
-import { Fragment, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import MARGINALIA from '../data/marginalia.json';
 import MARK_SIZES from '../data/markSizes.json';
 import { paperMeta, type Exhibit, type PaperMeta } from '../data/paperMeta';
@@ -17,6 +17,58 @@ const CASE_NO = '1:22-cv-09913';
 const MARKS = 'assets/paper/marks/';
 const NOTES: Record<string, { text: string; ink: string }> = MARGINALIA;
 const SIZES: Record<string, number[]> = MARK_SIZES;
+
+/** The wear laid over type and stamps. Type is invisible until its mask arrives, so no sheet is shown before then. */
+const WEAR: Record<string, string> = { old: 'ribbon', typed: 'ribbon', laser: 'toner', modern: 'print' };
+const fetched = new Map<string, Promise<unknown>>();
+
+function fetchPicture(src: string): Promise<unknown> {
+  let p = fetched.get(src);
+  if (!p) {
+    const img = new Image();
+    img.fetchPriority = 'high';
+    img.crossOrigin = 'anonymous'; // as the browser asks for masks, so that they are not sent for twice
+    img.src = src;
+    p = img.decode().catch(() => fetched.delete(src));
+    fetched.set(src, p);
+  }
+  return p;
+}
+
+/** Sent for while the notice is being read. */
+export function fetchPaper() {
+  for (const w of ['toner', 'print', 'ribbon', 'rubber']) void fetchPicture(`${MARKS}${w}.webp`);
+}
+
+const MOST_WAIT = 15000;
+
+/** One sheet. A scan is a single picture, so paper, type and stamps all appear together or not at all. */
+function Leaf({ kind, label, children }: { kind: string; label: string; children: ReactNode }) {
+  const el = useRef<HTMLElement>(null);
+  const [waiting, setWaiting] = useState(true);
+
+  useEffect(() => {
+    let live = true;
+    const pictures = [...(el.current?.querySelectorAll('img') ?? [])].map((i) => i.decode().catch(() => 0));
+    const has = (q: string) => el.current?.querySelector(q);
+    const wear = [WEAR[kind], has('.fax-line, .mount-head') && 'toner', has('.rubber') && 'rubber'].filter(Boolean).map((w) => fetchPicture(`${MARKS}${w}.webp`));
+    const all = Promise.all([...pictures, ...wear, has('.master-note') && fetchPicture('assets/paper/slip.webp')]);
+    void Promise.race([all, new Promise((r) => setTimeout(r, MOST_WAIT))]).then(() => {
+      // The sheet is drawn under its cover; give the browser time to finish before lifting it.
+      setTimeout(() => live && setWaiting(false), 60);
+    });
+    return () => {
+      live = false;
+    };
+  }, [kind]);
+
+  return (
+    <section ref={el} className={`sheet era-${kind}`} aria-label={label}>
+      {children}
+      {waiting && <div className="sheet-wait"><span>{label}</span></div>}
+    </section>
+  );
+}
 
 /** Something put on the page by hand or by rubber stamp. The artwork is twice the printed size. */
 function Mark({ name, alt = '', className, scale = 1, style }: { name: string; alt?: string; className?: string; scale?: number; style?: CSSProperties }) {
@@ -279,7 +331,7 @@ function blocksOf(doc: Doc, meta: PaperMeta): Block[] {
           <div className="mount-head">PHOTOGRAPHS — {doc.record.classification.split('·').slice(0, 2).join('·')}</div>
           {photos.slice(i, i + 2).map((s, j) => (
             <figure key={s.src} className="print" style={{ transform: `rotate(${(seeded(s.caption)() - 0.5) * 1.8}deg)` }}>
-              <img src={s.src} alt={s.alt} />
+              <img src={s.src} alt={s.alt} fetchPriority="low" />
               <figcaption>
                 {i + j + 1}. {s.caption}
               </figcaption>
@@ -465,7 +517,7 @@ function Sheet({ doc, meta, n, of, page, last }: { doc: Doc; meta: PaperMeta; n:
     );
   const spare = TEXT_H - page.used;
   return (
-    <section className={`sheet era-${era(doc.year)}`} aria-label={`Page ${n} of ${of}`}>
+    <Leaf kind={era(doc.year)} label={`Page ${n} of ${of}`}>
       <img className="sheet-scan" src={page.plate?.src ?? stockFor(doc, n)} alt={page.plate?.alt ?? ''} />
       {mark('mark-top')}
       {n === 1 && <Mark name={`note-top-${doc.slug}`} alt={`Handwritten: ${NOTES[`top-${doc.slug}`]?.text.replace('\n', ' ') ?? ''}`} className={NOTES[`top-${doc.slug}`]?.text.includes('\n') ? 'top-note two-lines' : 'top-note'} />}
@@ -490,7 +542,7 @@ function Sheet({ doc, meta, n, of, page, last }: { doc: Doc; meta: PaperMeta; n:
         <span>Case {CASE_NO}  Released {RELEASED}</span>
         <span className="page-stamp">DMS-{pageStamp(doc.first + n - 1)}</span>
       </div>
-    </section>
+    </Leaf>
   );
 }
 
@@ -498,7 +550,7 @@ function WithheldSheet({ doc }: { doc: Doc }) {
   const w = doc.record.withheld!;
   const all = ['(b)(1)', '(b)(3)', '(b)(5)', '(b)(6)', '(b)(7)(A)', '(b)(7)(C)'];
   return (
-    <section className="sheet era-modern" aria-label="Withdrawal sheet">
+    <Leaf kind="modern" label="Withdrawal sheet">
       <img className="sheet-scan" src="assets/paper/modern-3.webp" alt="" />
       <div>
         <div className="sheet-text withdrawal">
@@ -530,7 +582,7 @@ function WithheldSheet({ doc }: { doc: Doc }) {
         <span>Case {CASE_NO}  Released {RELEASED}</span>
         <span className="page-stamp">DMS-{pageStamp(doc.first)}</span>
       </div>
-    </section>
+    </Leaf>
   );
 }
 

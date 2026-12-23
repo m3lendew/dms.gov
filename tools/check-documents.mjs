@@ -44,6 +44,7 @@ const open = (n) => run(`(async () => {
   await new Promise((r) => setTimeout(r, 60));
   document.querySelectorAll('.sheets img').forEach((i) => (i.loading = 'eager'));
   await Promise.all([...document.querySelectorAll('.sheets img')].map((i) => i.decode().catch(() => 0)));
+  for (let i = 0; i < 200 && document.querySelector('.sheet-wait'); i++) await new Promise((r) => setTimeout(r, 30));
   const s = document.querySelector('.sheets');
   return { slug: s.dataset.slug, pages: Number(s.dataset.pages) || 0, sheets: s.children.length,
     over: [...s.querySelectorAll('.sheet-text')].filter((t) => t.scrollHeight > t.clientHeight + 6 || t.scrollWidth > t.clientWidth + 112).map((t) => [t.scrollHeight, t.scrollWidth].join('x')),

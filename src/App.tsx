@@ -4,6 +4,7 @@ import DocumentIndex from './components/DocumentIndex';
 import DocumentPage from './components/DocumentPage';
 import Frame from './components/Frame';
 import { About, Careers, Contact, Foia, Forms, Home, NotFound, Notices } from './components/Pages';
+import { fetchPaper } from './components/Paper';
 import { docByNo } from './lib/records';
 
 const SEEN = 'dms-notice-read';
@@ -29,6 +30,8 @@ const TITLES: Record<string, string> = {
 export default function App() {
   const [route, setRoute] = useState(readRoute);
   const [notice, setNotice] = useState(() => !seen());
+
+  useEffect(fetchPaper, []);
 
   useEffect(() => {
     const go = () => setRoute(readRoute());
