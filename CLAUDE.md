@@ -29,6 +29,10 @@ If `HANDOVER.md` exists, there is unfinished work: read it.
 
 `node tools/check-documents.mjs measure`, with `npx vite preview --port 4194` running, opens every document in Edge and reports text past the sheet, broken pictures and repeated page numbers.
 
+## Publishing
+
+The site is https://m3lendew.github.io/dms.gov/, from the public repository `m3lendew/dms.gov`. Every push to `main` builds and publishes it within a few minutes (`.github/workflows/pages.yml`). Everything in the repository can be read by anyone.
+
 ## Photographs
 
 Every photograph is a Blender scene (made with Blender 5.3.1; the path is in `tools/darkroom/render.bat`). To make one again at full size, in `tools/darkroom`: `blender -b --factory-startup -P scenes.py -- --samples 512 --only name`. Add `--out folder --scale 0.5 --samples 64` for a quick look that leaves the site alone.
