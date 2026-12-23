@@ -241,7 +241,7 @@ function blocksOf(doc: Doc, meta: PaperMeta): Block[] {
   const { record } = doc;
   const out: Block[] = [{ t: 'node', key: 'head', node: <Head doc={doc} meta={meta} /> }];
   record.paragraphs.forEach((p, i) => {
-    if (p.startsWith('## ')) out.push({ t: 'node', key: `h${i}`, keep: true, node: <h2 className="paper-h2">{p.slice(3)}</h2> });
+    if (p.startsWith('## ')) out.push({ t: 'node', key: `h${i}`, keep: true, node: <h2 className="paper-h2"><Rich text={p.slice(3)} /></h2> });
     else out.push({ t: 'para', key: `p${i}`, parts: sentences(p), note: `${doc.slug}-${i}` });
   });
   if (record.logs) {
@@ -293,8 +293,13 @@ function blocksOf(doc: Doc, meta: PaperMeta): Block[] {
       t: 'node',
       key: 'note',
       node: (
-        <aside className="master-note" style={{ backgroundImage: 'url(assets/paper/modern-4.webp)', rotate: `${((seeded(doc.slug + 'slip')() - 0.5) * 1.7).toFixed(2)}deg` }}>
-          <i className="slip-staple" aria-hidden="true" />
+        <aside className="master-note" style={{ rotate: `${((seeded(doc.slug + 'slip')() - 0.5) * 1.7).toFixed(2)}deg` }}>
+          <img
+            className="slip-staple"
+            src="assets/paper/marks/staple.webp"
+            alt=""
+            style={{ rotate: `${(-55 + seeded(doc.slug + 'staple')() * 32).toFixed(1)}deg`, translate: `${(seeded(doc.slug + 'sx')() * 5 - 1).toFixed(1)}px ${(seeded(doc.slug + 'sy')() * 12 - 5).toFixed(1)}px` }}
+          />
           <b>SPECIAL MASTER’S NOTE</b>
           <span className="slip-ref">Attached to {doc.no} at review, November 2026</span>
           <p>
@@ -402,9 +407,9 @@ function Stain({ seed, note }: { seed: string; note: string }) {
 /** Blank sheets by period. Punched files and stapled files are kept apart; the first of each is a cover page. */
 const STOCK: Record<string, string[][]> = {
   old: [['old-1', 'old-2', 'old-3'], ['old-3', 'old-2', 'old-1']],
-  typed: [['typed-1', 'typed-2', 'typed-4'], ['typed-3', 'typed-5']],
-  laser: [['laser-1', 'laser-3'], ['laser-2', 'laser-4']],
-  modern: [['modern-2', 'modern-4'], ['modern-1', 'modern-3']],
+  typed: [['typed-1', 'typed-2', 'typed-4', 'typed-7'], ['typed-3', 'typed-5', 'typed-6']],
+  laser: [['laser-1', 'laser-3', 'laser-5'], ['laser-2', 'laser-4', 'laser-6']],
+  modern: [['modern-2', 'modern-4'], ['modern-1', 'modern-3', 'modern-5']],
 };
 
 function stockFor(doc: Doc, n: number) {
@@ -424,10 +429,11 @@ function Filing({ doc, top, space }: { doc: Doc; top: number; space: number }) {
   const month = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'][Number(m) - 1];
   const office = doc.slug === 'ashwood' ? 'U.S. GEOLOGICAL SURVEY' : doc.year < 1940 ? 'CLERK, HOLLIS COUNTY' : 'DMS CENTRAL RECORDS';
   const second = ['FILE COPY', 'PERMANENT\nDO NOT DESTROY', 'NO REPLY\nREQUIRED', ''][Math.floor(r() * 4)];
-  const mask: CSSProperties = { maskImage: `url(${MARKS}rubber.webp)`, WebkitMaskImage: `url(${MARKS}rubber.webp)`, maskPosition: `${-Math.floor(r() * 300)}px ${-Math.floor(r() * 300)}px`, WebkitMaskPosition: '-80px -40px' };
+  // No two impressions are inked alike: each takes a different piece of the wear, turned a different way.
+  const worn = (): CSSProperties => ({ maskImage: `url(${MARKS}rubber.webp)`, maskSize: '600px 600px', maskPosition: `${-Math.floor(r() * 600)}px ${-Math.floor(r() * 600)}px` });
   return (
     <>
-      <div className={`rubber ink-${['violet', 'blue', 'red'][Math.floor(r() * 3)]}`} style={{ ...mask, left: 20 + r() * 250, top: top + 60 + r() * Math.min(260, space - 190), rotate: `${(r() - 0.5) * 9}deg` }}>
+      <div className={`rubber dater ink-${['violet', 'blue', 'red'][Math.floor(r() * 3)]}`} style={{ ...worn(), left: 20 + r() * 250, top: top + 60 + r() * Math.min(260, space - 190), rotate: `${(r() - 0.5) * 9}deg` }}>
         <b>{doc.year < 1940 ? 'FILED' : 'RECEIVED'}</b>
         <span className="rubber-date">
           {month} {Number(d)} {y}
@@ -435,7 +441,7 @@ function Filing({ doc, top, space }: { doc: Doc; top: number; space: number }) {
         <span>{office}</span>
       </div>
       {second && space > 380 && doc.year > 1940 && (
-        <div className="rubber box ink-red" style={{ ...mask, left: 360 + r() * 60, top: top + 210 + r() * (space - 340), rotate: `${(r() - 0.5) * 12}deg` }}>
+        <div className="rubber box ink-red" style={{ ...worn(), left: 360 + r() * 60, top: top + 210 + r() * (space - 340), rotate: `${(r() - 0.5) * 12}deg` }}>
           {second.split('\n').map((l) => (
             <b key={l}>{l}</b>
           ))}
@@ -450,7 +456,7 @@ function Sheet({ doc, meta, n, of, page, last }: { doc: Doc; meta: PaperMeta; n:
   const tilt = (r() - 0.5) * (doc.year < 1986 ? 0.7 : 0.4);
   const downgraded = doc.level && doc.level !== 'FOR OFFICIAL USE ONLY';
   const level = `level-${doc.level.toLowerCase().replace(' ', '-')}`;
-  const press = () => (doc.year >= 2001 ? 'p' : Math.floor(r() * 3));
+  const press = () => (doc.year >= 2001 ? 'p' : Math.floor(r() * 6));
   const mark = (at: string) =>
     doc.level && (
       <div className={at} style={downgraded ? { translate: `${(r() - 0.5) * 70}px ${(r() - 0.5) * 8}px` } : undefined}>
@@ -462,7 +468,7 @@ function Sheet({ doc, meta, n, of, page, last }: { doc: Doc; meta: PaperMeta; n:
     <section className={`sheet era-${era(doc.year)}`} aria-label={`Page ${n} of ${of}`}>
       <img className="sheet-scan" src={page.plate?.src ?? stockFor(doc, n)} alt={page.plate?.alt ?? ''} />
       {mark('mark-top')}
-      {n === 1 && <Mark name={`note-top-${doc.slug}`} alt={`Handwritten: ${NOTES[`top-${doc.slug}`]?.text.replace('\n', ' ') ?? ''}`} className="top-note" />}
+      {n === 1 && <Mark name={`note-top-${doc.slug}`} alt={`Handwritten: ${NOTES[`top-${doc.slug}`]?.text.replace('\n', ' ') ?? ''}`} className={NOTES[`top-${doc.slug}`]?.text.includes('\n') ? 'top-note two-lines' : 'top-note'} />}
       {!page.plate && (
         <>
           {n > 1 && doc.year >= 1986 && doc.year < 2001 && r() < 0.5 && (

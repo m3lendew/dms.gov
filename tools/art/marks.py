@@ -100,12 +100,12 @@ def pen_line(w, h, pts, width, rng, dry=0.0):
 def level_stamps():
     f = font('framd.ttf', 88)
     for level in ['RESTRICTED', 'CONFIDENTIAL', 'SECRET', 'TOP SECRET']:
-        for k in range(3):
-            rng = np.random.default_rng(seed_of(level) + k)
+        for k in range(6):
+            rng = np.random.default_rng(seed_of(level) + k + (100 if k > 2 else 0))
             c = rubber(layout([(level, f, 9)], pad=6), rng, 0.05)
             im = ink_image(c, RED)
             h, w = c.shape
-            for j in range(1 if k else 2):
+            for j in range(1 if k % 3 else 2):
                 y0 = h * (0.46 + 0.12 * j)
                 line = pen_line(w, h, [(20, y0 + rng.uniform(-9, 12)), (w * 0.5, y0 + rng.uniform(-5, 5)), (w - 16, y0 + rng.uniform(-12, 7))], 8, rng, 0.35)
                 im = Image.alpha_composite(im, ink_image(line * 0.93, BLACK))
@@ -271,9 +271,25 @@ def grain():
     a = np.zeros((h, w, 4), np.uint8)
     a[..., 3] = (255 * np.clip(0.40 + 0.60 * ribbon, 0, 1)).astype(np.uint8)
     Image.fromarray(a, 'RGBA').save(os.path.join(DIR, 'ribbon.webp'), 'WEBP', quality=60, method=6)
-    starve = smooth(-2.0, 0.2, noise(h, w, 4.0, rng, 2, 0.7) + 0.8 * noise(h, w, 80, rng, 3) + 0.95)
-    a[..., 3] = (255 * np.clip(0.12 + 0.88 * starve, 0, 1)).astype(np.uint8)
-    Image.fromarray(a, 'RGBA').save(os.path.join(DIR, 'rubber.webp'), 'WEBP', quality=60, method=6)
+
+    def tile(h, cell, octaves, fall):
+        """Noise that repeats without a seam."""
+        n = noise(h * 2, h * 2, cell, rng, octaves, fall)
+        r = smooth(0, 1, np.linspace(0, 1, h, dtype=np.float32))
+        x = n[:, :h] * np.sqrt(r) + n[:, h:] * np.sqrt(1 - r)
+        return x[:h] * np.sqrt(r)[:, None] + x[h:] * np.sqrt(1 - r)[:, None]
+
+    def keep(alpha, name, q):
+        a = np.zeros((*alpha.shape, 4), np.uint8)
+        a[..., 3] = (255 * np.clip(alpha, 0, 1)).astype(np.uint8)
+        Image.fromarray(a, 'RGBA').save(os.path.join(DIR, name + '.webp'), 'WEBP', quality=q, alpha_quality=q, method=6)
+    n = 900  # shown at 600
+    # Rubber: starved patches, the weave of the pad, and pinholes
+    patch, weave, pin = tile(n, 150, 3, 0.55), tile(n, 5.5, 2, 0.7), tile(n, 2.4, 1, 0.5)
+    keep((0.50 + 0.50 * smooth(-1.6, 0.4, patch)) * (0.20 + 0.80 * smooth(-1.95, -0.65, weave + 0.55 * patch)) * smooth(-2.5, -1.5, pin + 0.3 * patch), 'rubber', 55)
+    # Toner: letters keep their weight but lose crumbs from the edges, and a whole line may run a little light
+    keep((0.74 + 0.26 * smooth(-1.7, 0.2, tile(n, 95, 2, 0.6))) * (0.58 + 0.42 * smooth(-2.2, -0.9, tile(n, 2.5, 2, 0.7))), 'toner', 50)
+    keep((0.88 + 0.12 * smooth(-1.6, 0.2, tile(n, 120, 2, 0.6))) * (0.80 + 0.20 * smooth(-2.0, -0.6, tile(n, 2.3, 1, 0.7))), 'print', 45)
 
 
 def part(job):

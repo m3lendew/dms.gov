@@ -23,6 +23,18 @@
 459,
 50
 ],
+"level-confidential-3": [
+461,
+55
+],
+"level-confidential-4": [
+462,
+54
+],
+"level-confidential-5": [
+459,
+52
+],
 "level-confidential-p": [
 340,
 31
@@ -38,6 +50,18 @@
 "level-restricted-2": [
 394,
 45
+],
+"level-restricted-3": [
+394,
+50
+],
+"level-restricted-4": [
+394,
+50
+],
+"level-restricted-5": [
+395,
+44
 ],
 "level-restricted-p": [
 295,
@@ -55,6 +79,18 @@
 251,
 49
 ],
+"level-secret-3": [
+252,
+51
+],
+"level-secret-4": [
+250,
+50
+],
+"level-secret-5": [
+250,
+48
+],
 "level-secret-p": [
 199,
 31
@@ -70,6 +106,18 @@
 "level-top-secret-2": [
 392,
 44
+],
+"level-top-secret-3": [
+389,
+55
+],
+"level-top-secret-4": [
+389,
+55
+],
+"level-top-secret-5": [
+392,
+50
 ],
 "level-top-secret-p": [
 295,

@@ -71,7 +71,8 @@ main li { margin: 3px 0; }
 .sheet-text, .sheet-text.era-modern { font: 15px/1.42 "Times New Roman", Times, serif; }
 .era-laser .sheet-text, .sheet-text.era-laser { font: 13.6px/1.42 "Courier New", Courier, monospace; }
 .era-typed .sheet-text, .sheet-text.era-typed, .era-old .sheet-text, .sheet-text.era-old { font: 13.8px/1.45 "Courier New", Courier, monospace; }
-.sheet.era-laser .sheet-text { text-shadow: 0 0 0.7px #111; }
+.sheet.era-laser .sheet-text { color: #101010; text-shadow: 0 0 0.8px #111, 0.25px 0 0 rgb(17 17 17 / 55%); }
+.sheet.era-modern .sheet-text { color: #1b1b1d; text-shadow: 0 0 0.6px rgb(27 27 29 / 55%); }
 /* A worn ribbon does not strike evenly. */
 .sheet.era-old :is(.paper-p, .log-line, header, .signature > span), .sheet.era-typed :is(.paper-p, .log-line, header, .signature > span) { mask-image: url('/assets/paper/marks/ribbon.webp'); }
 .para { position: relative; }
@@ -143,11 +144,13 @@ main li { margin: 3px 0; }
 .signature span:first-of-type { border-top: 1px solid #333; padding-top: 3px; }
 
 /* A slip typed by the reviewer and stapled over the last page. */
-.master-note { position: relative; background-color: #fafaf7; background-size: 1700px auto; background-position: -240px -330px; color: #111; padding: 15px 20px 15px 34px; margin: 20px -6px 12px 4px; font: 13.6px/1.42 "Times New Roman", Times, serif; text-shadow: none; box-shadow: 0 0 1px rgb(0 0 0 / 60%), 1px 2px 3px rgb(0 0 0 / 34%), 3px 7px 14px rgb(0 0 0 / 20%); }
+.master-note { position: relative; color: #161616; padding: 17px 22px 17px 44px; margin: 20px -6px 12px 4px; font: 13.6px/1.42 "Times New Roman", Times, serif; text-shadow: none; isolation: isolate; filter: drop-shadow(0 0 0.5px rgb(60 60 55 / 70%)) drop-shadow(1.2px 1.6px 0.8px rgb(30 30 26 / 42%)); }
+/* Cut by hand, so not quite square. The scanner's lamp leaves a thin hard shadow on two sides only. */
+.master-note::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fbfbf9 url('/assets/paper/slip.webp') 0 0 / 100% 100%; clip-path: polygon(0 0.6%, 99.8% 0, 100% 99%, 0.25% 100%); }
 .master-note b { font-size: 13px; letter-spacing: 0.4px; }
 .master-note p { margin: 7px 0 0; }
 .slip-ref { float: right; font-size: 12px; }
-.slip-staple { position: absolute; left: 8px; top: 13px; width: 21px; height: 2.4px; border-radius: 1px; background: linear-gradient(#f3f3f3, #8c8c8c 60%, #555); box-shadow: 0 1.6px 1.6px rgb(0 0 0 / 55%); rotate: -24deg; }
+.slip-staple { position: absolute; left: 1px; top: 15px; width: 48px; height: auto; rotate: -31deg; }
 
 /* Marks added after typing */
 .mark-top, .mark-bottom { position: absolute; left: 0; right: 0; z-index: 1; display: flex; justify-content: center; }
@@ -157,7 +160,13 @@ main li { margin: 3px 0; }
 .plain-mark { font: 12px "Times New Roman", Times, serif; padding: 6px 0; }
 .declass { position: absolute; top: 16px; right: 18px; z-index: 3; }
 .top-note { position: absolute; left: 34px; top: 66px; z-index: 3; }
-.rubber { position: absolute; z-index: 1; border: 2.6px solid; border-radius: 3px; padding: 6px 13px 7px; text-align: center; font: 11px/1.35 "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif; letter-spacing: 0.8px; text-shadow: none; opacity: 0.86; }
+.top-note.two-lines { top: 38px; }
+.rubber { position: absolute; z-index: 1; border: 2.6px solid; border-radius: 3px; padding: 6px 13px 7px; text-align: center; font: 11px/1.35 "Franklin Gothic Medium", "Arial Narrow", Arial, sans-serif; letter-spacing: 0.8px; opacity: 0.88; text-shadow: 1.6px 1.2px 0 color-mix(in srgb, currentColor 16%, transparent); }
+/* The dates are on bands that turn: they stand a little crooked, and carry the older ink. */
+.dater .rubber-date { translate: 2px 0; rotate: -0.7deg; }
+/* Toner lies unevenly and leaves a ragged edge; a later office printer does it less. A mask, because live filters lose lines in some browsers. */
+.sheet.era-laser :is(.paper-p, .log-line, .log-label, .paper-h2, header, .signature > span, figcaption), .sheet .fax-line, .sheet .mount-head { mask-image: url('/assets/paper/marks/toner.webp'); mask-size: 600px 600px; }
+.sheet.era-modern :is(.paper-p, .log-line, .log-label, .paper-h2, header, figcaption) { mask-image: url('/assets/paper/marks/print.webp'); mask-size: 600px 600px; }
 .rubber b { display: block; font-size: 21px; line-height: 1.15; font-weight: normal; letter-spacing: 3px; }
 .rubber span { display: block; }
 .rubber .rubber-date { font: bold 19px/1.35 "Courier New", Courier, monospace; letter-spacing: 1px; }
@@ -237,3 +246,4 @@ main li { margin: 3px 0; }
   .sheets { zoom: 1 !important; }
   .sheet { margin: 0; box-shadow: none; break-after: page; height: 1122px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+

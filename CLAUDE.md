@@ -21,6 +21,7 @@ If `HANDOVER.md` exists, there is unfinished work: read it.
 - `src/data/paperMeta.ts`: letterheads, forms, photographs and captions. A photograph shows only if its file exists in `public/assets/exhibits`.
 - `src/data/pageCounts.ts`: pages of text per document, measured from the finished sheets. Correct it when a text changes length, or page numbers will repeat.
 - `tools/art`: draws the stamps, paper and hand-drawn plates. `tools/darkroom`: the Blender scenes.
+- The wear on type and rubber stamps is a set of mask pictures (`toner`, `print`, `rubber` in `public/assets/paper/marks`, drawn by `marks.py grain`). Do not use live SVG filters for it: whole headings vanished.
 
 ## Commands
 

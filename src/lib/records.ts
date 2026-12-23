@@ -107,7 +107,7 @@ const MASKS: [RegExp, string][] = [
   [/\bWifies/g, 'W[[6|5]]'],
   [/\bLomedy/g, 'L[[6|5]]'],
   [/\bZachOBuilds/g, 'Z[[6|10]]'],
-  [/\bRender\b(?=[),]| \(host)/g, 'R[[6|5]]'],
+  [/\bRender\b(?=[),—]| \(host| \/)/g, 'R[[6|5]]'],
   [/\bLuke\b/g, 'L[[6|3]]'],
   [/\bAlex\b/g, 'A[[6|3]]'],
   [/\bAvery\b/g, 'A[[6|4]]'],
