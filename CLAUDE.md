@@ -37,7 +37,7 @@ The site is https://m3lendew.github.io/dms.gov/, from the public repository `m3l
 
 Every photograph is a Blender scene (made with Blender 5.3.1; the path is in `tools/darkroom/render.bat`). To make one again at full size, in `tools/darkroom`: `blender -b --factory-startup -P scenes.py -- --samples 512 --only name`. Add `--out folder --scale 0.5 --samples 64` for a quick look that leaves the site alone.
 
-- `scenes.py`, `liminal.py`: the scenes. `kit.py`: materials, props, people, bedding, grass. `develop.py`: the film or camera each picture was taken with. `prints.py`: drawn labels, made with ordinary Python because Blender's has no Pillow.
+- `scenes.py`, `liminal.py`, `rooms.py`: the scenes. `kit.py`: materials, props, people, bedding, grass. `develop.py`: the film or camera each picture was taken with. `prints.py`: drawn labels, made with ordinary Python because Blender's has no Pillow.
 - `scans.py`: which Poly Haven scan lies on which material, how deep its relief is carved (`RELIEF`), and which floors are polished or wet (`GLOSS`). `HAZE` in `scenes.py` sets how thick the air is.
 - `scanned/` and `people.blend` are not in the repository. `fetch_scans.py` fetches the scans again; `bake_people.py` makes the people.
 - Every picture is already fully ray traced. What makes one look real is relief, dirt, reflections and uneven light, not more samples. Never hide a bad object or room under grain or blur.

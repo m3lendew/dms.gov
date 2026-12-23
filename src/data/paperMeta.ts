@@ -205,7 +205,10 @@ const LATER: Record<string, Exhibit[]> = {
   'eternal-page-2': [pic('eternal-bed', 'Ward 4B, Bed 1, 03/09/25. The subject had been moved for the photograph.', 'Hospital bed facing an old television that is still on, with tubes and a game controller on the blanket')],
   'corridor-4w-17': [pic('shoes', 'Item 3, decedent’s shoes. Issued new on February 20, 2017.', 'Pair of black work shoes on an evidence sheet, the soles worn through, beside a scale')],
   'sign-in-log': [pic('front-desk', 'Annex B front desk, 03:58. The desk is unstaffed at this hour.', 'Empty lobby at night with a reception desk, a clipboard on a chain and a lit sign')],
-  'os-98-u-01': [pic('hotel-corridor', 'Entry 01, looking north from the cupboard, 03/14/98. All doors are numbered 214.', 'Long empty hotel corridor with striped wallpaper and wall lamps; every door has the same number')],
+  'os-98-u-01': [
+    pic('cupboard', 'Cupboard 9, Annex C, Sublevel 1, 03/14/98. Back panel open.', 'Shallow cleaner’s cupboard; its back panel is a door standing open onto a long carpeted hotel corridor'),
+    pic('hotel-corridor', 'Entry 01, looking north from the cupboard, 03/14/98. All doors are numbered 214.', 'Long empty hotel corridor with striped wallpaper and wall lamps; every door has the same number'),
+  ],
   'os-98-u-04': [pic('party-room', 'Entry 04, from the door, 10/09/98. The candles were lit on entry.', 'Low panelled room with one long table laid for a children’s party, a lit cake, balloons, and nobody present')],
   'os-98-u-06': [
     pic('pool-steps', 'Entry 06-A, 08/02/99. Steps and first arches. Taken from the access panel.', 'White tiled steps with steel handrails going down into dark water, under arches that repeat out of sight'),
@@ -221,7 +224,10 @@ const LATER: Record<string, Exhibit[]> = {
   'os-98-u-19': [pic('lawn-chair', 'Entry 19, 07/04/04. From the lobby door.', 'White plastic garden chair with six balloons on a lawn at night, in front of houses with blue-lit windows')],
   'os-98-u-20': [pic('play-area', 'Entry 20, 02/17/05. The hollow is at the front of the pit.', 'Dim indoor play area with a climbing frame, a slide and a pit of plastic balls, and no children')],
   'exp-82-d': [pic('pool-steps', 'Added August 1999. Compare Tank TK-1, water analysis. See OS-98-U, Entry 06.', 'White tiled steps with steel handrails going down into dark water, under arches that repeat out of sight')],
-  'section-924': [pic('party-room', 'Added October 1998. Not shown to the family. See OS-98-U, Entry 04.', 'Low panelled room with one long table laid for a children’s party, a lit cake, balloons, and nobody present')],
+  'section-924': [
+    pic('party-room', 'Added October 1998. Not shown to the family. See OS-98-U, Entry 04.', 'Low panelled room with one long table laid for a children’s party, a lit cake, balloons, and nobody present'),
+    pic('detention-room', 'Detention Annex, family room, January 22, 2004.', 'Block-walled room with a barred window, one full-length bed, one short bed and a small pair of shoes'),
+  ],
   'inquest-shelf-9': [
     pic('vault', 'Vault A, Shelf 9, at the 2019 audit. Box 41 is at the end.', 'Long aisle of archive shelving under one lamp, with a single box set apart on the floor'),
     pic('school-hall', 'Filed with Body 233, September 2000. See OS-98-U, Entry 11.', 'Dark school sports hall with a closed stage curtain and one small chair alone in the middle of the floor'),
@@ -230,6 +236,33 @@ const LATER: Record<string, Exhibit[]> = {
     pic('room-14', 'Room 14, 2011, through the inspection port.', 'Small room seen through a round port: desk, ledger, uncapped pen, and a chair pushed back'),
     pic('annex-night', 'Annex B, north side, 07/01/26, 03:58. Room 14 has no window on the drawings.', 'Concrete office block at night with one lit window'),
   ],
+  'os-98-u-close': [
+    pic('waiting-room', 'Entry 02, 05/02/98. From the entry door.', 'Empty waiting room with rows of chairs facing a closed counter, a number display and a clock'),
+    pic('waiting-turned', 'Entry 18, 03/08/04. From the entry door. The number has not changed.', 'The same waiting room; every chair has been turned to face the camera'),
+    pic('kitchen', 'Entry 05, 02/18/99. The kettle was boiling on entry and on leaving.', 'Windowless kitchen with a table laid for three, soup in the bowls and a kettle on a lit burner'),
+    pic('bedroom', 'Entry 15, 01/30/03. The far door was not opened by the party.', 'Small papered bedroom with a turned-down bed, a lamp on, and a door standing open onto the dark'),
+  ],
+  'room-15': [pic('room-15', 'Room 15, Sublevel 1, November 2, 1974. Brickwork complete. Rooms 13 and 14 remain in use.', 'End of a basement corridor; the last doorway has been filled with new brick, tools and rubble in front')],
+  'county-jail-contract': [pic('jail-block', 'Hollis County Jail, block used by the contractor, March 1975.', 'Two tiers of open, empty cells beside a row of tall barred windows, a steel trolley left on the floor')],
+  'dms-wp-1977-02': [pic('ganzfeld', 'Reception chamber, Series G, 1976. Headphones and eye covers as used.', 'Reclining chair in a foam-lined room under red light, with headphones and two half spheres on a table')],
+  'exp-77-s': [pic('vigil-room', 'Room 4B-2 from the observation side, after clearing. North-east corner at right. The marks on the ceiling tiles were made by hand.', 'Bare room with five iron beds pushed to the left wall and one chair in the empty far corner; dark marks on the ceiling tiles')],
+  'dms-wp-1980-07': [pic('workshop', 'Annex B basement workshop, 1983. First frame, first night. The stool is at its usual place.', 'Basement workbench under a lamp with tools on a pegboard, a wall fan and a stool')],
+  'exp-91-m': [pic('mirror-room', 'Room 2-14, February 1992. Taken between sessions.', 'Empty chair facing a wall mirror; the mirror shows a dark figure seated in it')],
+  'dms-wp-1993-06': [pic('helmet-room', 'Helmet room, Sublevel 2, August 1993. The door was bolted from inside.', 'Vinyl chair beneath a hanging yellow helmet ringed with coils, beside a rack of instruments and a bolted door')],
+  'dms-wp-1972-11': [pic('stone-blocks', 'Vault B2, 1972. Sample A-17 on the table, contact transducer in place.', 'Rough stone blocks with numbered tags on racks, and one block on a table under a measuring arm')],
+  'dms-wp-1989-03': [pic('cassettes', 'Lead box as opened, March 1989. B-0883 removed for playback.', 'Lead box of labelled cassettes on edge, one cassette and a cut lead seal on the table in front')],
+  'exi-031': [pic('screen-dark', 'Display 2, Annex A, 11/19/04. Mains disconnected. The office was locked and empty.', 'Switched-off monitor on a desk; its dark glass reflects a lit doorway and a standing figure')],
+  'h1n1-clinic-2009': [pic('clinic', 'Clinic, Sublevel 1, November 13, 2009, after closing.', 'Long room with folding screens, tables with racks of blood tubes, and a row of empty chairs')],
+  'headcount-audit': [pic('office-floor', 'Reconciliation floor, March 14, 1994, after removal of the desk.', 'Large open office with rows of identical steel desks and one empty space where a desk stood')],
+  'records-order-73-14': [pic('incinerator', 'Incinerator room, March 12, 1973. Forty-nine boxes. Certified on Form RO-9.', 'Brick incinerator with its iron door open and embers inside, beside stacks of labelled boxes')],
+  'dms-wp-2005-08': [pic('numbers-desk', 'Monitoring desk, October 14, 2009, 03:58. Group 00402 is the last line on the sheet.', 'Radio receiver showing 4119.0 under a desk lamp, with headphones, a tape recorder and a log sheet')],
+  leviathan: [pic('buoy', 'Buoy 09, January 2026. Wave height 1.5 m. No vessel in the area.', 'Yellow instrument buoy leaning in a grey swell under an overcast sky')],
+  'dms-wp-2011-09': [pic('laptop-room', 'Item 2 where found, June 2024. The desk had been removed by the clearance firm. Marks at right.', 'Cleared bedroom with an old laptop open on the carpet and four round scorch marks beside it')],
+  'vhs-notice': [pic('training-room', 'Screening room, ArchIve Division. Tape at 8 min. 31 sec.', 'Dark room with one chair in front of a television on a trolley; the screen is plain blue')],
+  'exi-014': [pic('survey-stair', 'Stairwell door, Annex C, July 1994. The tape was run out to its full length of 100 m.', 'Straight concrete stair going down without a landing, lit by bulkhead lamps until out of sight')],
+  'dms-wp-2007-12': [pic('car-park', 'Parking level, 06/08/07. The space assigned to Orme is the unnumbered bay between 26 and 28.', 'Empty underground parking level with painted bays; one bay has no number and no wheel stop')],
+  'cohort-n': [pic('sublevel-4', 'Sublevel 4, east passage, 1996.', 'Long concrete service passage with pipes along the ceiling and wall, some of the lamps out')],
+  'tether-phase-3': [pic('tether-room', 'Terminal room 3, April 16, 1998, before the session of Subject T-19. Refreshments at left.', 'Security camera view of a room with a terminal, an empty chair and a side table with a water jug')],
 };
 
 const HAVE = new Set(PHOTO_LIST);

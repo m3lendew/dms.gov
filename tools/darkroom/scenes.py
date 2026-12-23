@@ -1791,7 +1791,8 @@ ORDER = ['opening-0', 'opening-1', 'opening-2', 'opening-3', 'opening-4', 'openi
          'ashwood-street', 'hall-1911', 'plot-1911', 'window-74', 'tape-deck', 'lift-shaft', 'room-4b2', 'stairwell', 'clock-0419', 'station-2005', 'eternal-bed', 'shoes', 'vault', 'front-desk', 'room-14', 'annex-night']
 
 
-exec(compile(open(os.path.join(HERE, 'liminal.py'), encoding='utf-8').read(), 'liminal.py', 'exec'))
+for part in ('liminal.py', 'rooms.py'):
+    exec(compile(open(os.path.join(HERE, part), encoding='utf-8').read(), part, 'exec'))
 
 
 # ---------- taking the picture ----------
